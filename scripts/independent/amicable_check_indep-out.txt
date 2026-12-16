@@ -1,0 +1,36 @@
+log10 prod first 1402 / 1403 odd primes: 4999.374332854624 5003.442481595597
+10^5000+1 < 2^16610: True  v2 bound: 16611
+B < 150000*prod(q<=29): 970453984500000 > 900000000000000
+G = 0.7954033702241602
+p=  3 init=0.6095 G=0.0000 mid=0.4108 tail=0.04214 total=1.0624 logp=1.0986 margin=0.0362 2997829
+p=  5 init=0.6039 G=0.0000 mid=0.4108 tail=0.04446 total=1.0592 logp=1.6094 margin=0.5503 670039
+p=  7 init=1.0495 G=0.0000 mid=0.4109 tail=0.04566 total=1.5061 logp=1.9459 margin=0.4398 669707
+p= 11 init=0.8879 G=0.7954 mid=0.6173 tail=0.04701 total=2.3477 logp=2.3979 margin=0.0502 None
+p= 13 init=0.9917 G=0.7954 mid=0.6174 tail=0.04746 total=2.4520 logp=2.5649 margin=0.1129 None
+p= 17 init=0.5135 G=0.7954 mid=0.6177 tail=0.04812 total=1.9747 logp=2.8332 margin=0.8585 None
+p= 19 init=0.9800 G=0.7954 mid=0.6178 tail=0.04838 total=2.4416 logp=2.9444 margin=0.5029 None
+p= 23 init=0.7818 G=0.7954 mid=0.6180 tail=0.04881 total=2.2440 logp=3.1355 margin=0.8914 None
+p= 29 init=0.7280 G=0.7954 mid=0.6183 tail=0.04930 total=2.1910 logp=3.3673 margin=1.1763 None
+p= 31 init=1.3127 G=0.7954 mid=0.6185 tail=0.04943 total=2.7760 logp=3.4340 margin=0.6580 None
+p= 37 init=1.2316 G=0.7954 mid=0.6188 tail=0.04978 total=2.6956 logp=3.6109 margin=0.9153 None
+p= 41 init=0.7422 G=0.7954 mid=0.6190 tail=0.04998 total=2.2066 logp=3.7136 margin=1.5070 None
+p= 43 init=1.1033 G=0.7954 mid=0.6191 tail=0.05007 total=2.5679 logp=3.7612 margin=1.1933 None
+p= 47 init=0.7004 G=0.7954 mid=0.6194 tail=0.05023 total=2.1654 logp=3.8501 margin=1.6848 None
+p= 53 init=0.8343 G=0.7954 mid=0.6197 tail=0.05045 total=2.2999 logp=3.9703 margin=1.6704 None
+p= 59 init=0.6737 G=0.7954 mid=0.6201 tail=0.05064 total=2.1398 logp=4.0775 margin=1.9378 None
+p= 61 init=1.3055 G=0.7954 mid=0.6202 tail=0.05070 total=2.7718 logp=4.1109 margin=1.3391 None
+p= 67 init=1.2045 G=0.7954 mid=0.6205 tail=0.05086 total=2.6713 logp=4.2047 margin=1.5334 None
+p= 71 init=1.0258 G=0.7954 mid=0.6207 tail=0.05095 total=2.4929 logp=4.2627 margin=1.7698 None
+p= 73 init=1.0139 G=0.7954 mid=0.6208 tail=0.05100 total=2.4812 logp=4.2905 margin=1.8093 None
+p= 79 init=1.2081 G=0.7954 mid=0.6212 tail=0.05113 total=2.6758 logp=4.3694 margin=1.6937 None
+p= 83 init=0.6197 G=0.7954 mid=0.6214 tail=0.05121 total=2.0877 logp=4.4188 margin=2.3311 None
+p= 89 init=0.5705 G=0.7954 mid=0.6218 tail=0.05132 total=2.0390 logp=4.4886 margin=2.4497 None
+p= 97 init=1.0699 G=0.7954 mid=0.6222 tail=0.05146 total=2.5389 logp=4.5747 margin=2.0358 None
+p=101 init=0.8130 G=0.7954 mid=0.6224 tail=0.05152 total=2.2823 logp=4.6151 margin=2.3328 None
+p=103 init=1.1677 G=0.7954 mid=0.6225 tail=0.05155 total=2.6372 logp=4.6347 margin=1.9975 None
+p=107 init=0.7912 G=0.7954 mid=0.6228 tail=0.05161 total=2.2610 logp=4.6728 margin=2.4118 None
+p=109 init=1.1116 G=0.7954 mid=0.6229 tail=0.05164 total=2.5816 logp=4.6913 margin=2.1098 None
+p=113 init=0.7539 G=0.7954 mid=0.6231 tail=0.05170 total=2.2241 logp=4.7274 margin=2.5033 None
+p=127 init=1.1499 G=0.7954 mid=0.6239 tail=0.05187 total=2.6211 logp=4.8442 margin=2.2231 None
+p=131 init=2.6605 G=0.7954 mid=1.2336 tail=0.05192 total=4.7414 logp=4.8752 margin=0.1338 None
+min margin: 0.036181827847502186

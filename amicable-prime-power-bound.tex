@@ -1,0 +1,185 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,left=0.88in,right=0.88in,top=0.9in,bottom=0.85in,headsep=0.3in,footskip=0.45in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{booktabs,array}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{xurl}
+\definecolor{navy}{HTML}{103449}
+\definecolor{teal}{HTML}{006862}
+\definecolor{boxbg}{HTML}{EAF6F3}
+\definecolor{pale}{HTML}{B8CFD3}
+\definecolor{slate}{HTML}{496779}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=teal,urlcolor=teal,pdfauthor={Nicholas Perry},pdftitle={A bound for an amicable prime power}]{hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.42em}
+\linespread{0.985}
+\setlength{\emergencystretch}{1.3em}
+
+\titleformat{\section}{\color{navy}\sffamily\LARGE\bfseries}{\thesection.}{0.4em}{}
+\titlespacing*{\section}{0pt}{0.9em}{0.5em}
+\newcommand{\head}[1]{\par\needspace{4\baselineskip}\vspace{0.35em}{\color{navy}\sffamily\bfseries #1}\par\vspace{-0.15em}}
+\newcommand{\lab}[1]{\textcolor{teal}{\textbf{#1}}\enspace}
+\newcommand{\src}[1]{\par{\small\color{slate}#1\par}}
+\newtcolorbox{thmbox}{colback=boxbg,colframe=boxbg,boxrule=0pt,arc=0pt,
+  left=10pt,right=10pt,top=6pt,bottom=6pt,before skip=0.7em,after skip=0.7em}
+\newcommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+\setlength{\headheight}{15.5pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\textcolor{navy}{\textbf{Number theory}\quad Amicable prime powers}}
+\fancyhead[R]{\small\sffamily\textcolor{slate}{Research draft\quad 16 December 2026}}
+\fancyfoot[L]{\small\sffamily\textcolor{slate}{Nicholas Perry}}
+\fancyfoot[R]{\small\sffamily\textcolor{navy}{\thepage}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{pale}\leaders\hrule height 0.4pt\hfill}}
+
+\newcommand{\NN}{\mathbb N}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\HH}{\widehat h}
+
+\linespread{0.94}
+\begin{document}
+{\raggedright\color{navy}\sffamily\bfseries\fontsize{24}{28}\selectfont A bound for an amicable prime power\par}
+\vspace{0.6em}
+Nicholas Perry\qquad\href{https://orcid.org/0009-0006-4412-4445}{ORCID 0009-0006-4412-4445}\hfill Independent researcher, Council Bluffs, Iowa
+\vspace{0.3em}
+
+\lab{Abstract.}Kanold showed that if a prime power $p^a$ belongs to an amicable pair then $a>1400$. This note raises the bound to $a>10^{5000}$. If $a\le10^{5000}$, every prime $q$ dividing the partner $M=(p^a-1)/(p-1)$ has odd multiplicative order of $p$ dividing $a$, and the sum of $1/(q-1)$ over these primes would have to exceed $\log p$. Large primes are bounded by their product, the middle range by the explicit prime counts in progressions of Bennett, Martin, O'Bryant and Rechnitzer, and, for $p=3,5,7$, the small primes by the Wieferich-prime search of Dorais and Klyve together with a 2-adic count. A verifier with outward rounding checks the remaining inequalities for every $p$. Yu's recent exclusions of odd exponents with few prime factors cover a different set of exponents. Whether such pairs exist is not addressed.
+
+\section{The theorem}
+
+
+\begin{thmbox}
+\lab{Theorem.}If a prime power \(p^a\) belongs to an amicable pair, then \(a>10^{5000}\).
+\end{thmbox}
+
+Kanold's bound, reported in the survey [1, \S3.3], is $a>1400$. Yu's December 2026 preprints exclude odd exponents of special shapes at every size, including every odd $a$ with at most three distinct prime factors [4]; the bound here instead covers every $a\le10^{5000}$. This proposed improvement is subject to independent review. It uses the published finite search of Dorais and Klyve {[}2{]}. The accompanying verifier checks the new finite inequalities. It does not repeat that search. Whether such pairs exist and whether there are infinitely many amicable pairs in general are separate questions, both left unresolved here.
+
+\section{Divisors of the partner}
+
+Write \(\sigma(n)\) for the sum of all positive divisors of \(n\). Amicability gives
+
+\[
+M=\sigma(p^a)-p^a=\frac{p^a-1}{p-1},\qquad
+S=\sigma(M)=\sigma(p^a)=pM+1.
+\]
+
+In particular \(p\nmid M\). Kanold's result as reported in {[}1, §3.3{]} implies that \(p,M,a\) are odd. Suppose \(a\le 10^{5000}\). Then \(a\) has at most 1,402 distinct prime factors, since the product of the first 1,403 odd primes exceeds this bound.
+
+Every prime \(q\mid M\) is odd and has odd order \(d=\operatorname{ord}_q(p)\) dividing \(a\). Call such an odd-order prime \emph{eligible} for \(p\). Eligibility can be tested by raising \(p\) modulo \(q\) to the odd part of \(q-1\). We will contradict
+
+\[
+\log p<\log\frac{\sigma(M)}{M}
+ <\sum_{q\mid M}\frac1{q-1}.
+\tag{1}
+\]
+
+Indeed each factor of \(\sigma(M)/M\) is less than \(q/(q-1)\). All logarithms are natural.
+
+\section{\texorpdfstring{Primes above \(Y=10^{34}\)}{Primes above Y}}
+
+For fixed \(d\mid a\), list the \(r\) primes \(q_i>Y\) of order \(d\) dividing \(M\), in increasing order. Their product divides \(p^d-1\), so \(r\log Y\le d\log p\). Each is 1 modulo \(2d\), hence \(q_i-1\ge\max(Y,2di)\). The integrand below is nonincreasing, giving
+
+\[
+\sum_{i=1}^r\frac1{q_i-1}
+\le \int_0^r\frac{dt}{\max(Y,2dt)}
+=\frac{g(2dr/Y)}{2d},
+\quad
+g(u)=\begin{cases}u &0\le u\le1,\\1+\log u&u>1.\end{cases}
+\]
+
+For \(0<\lambda<1\), the maximum of \(g(u)/u^\lambda\) for positive \(u\) occurs at \(u=\exp(1/\lambda-1)\) and equals \(e^{\lambda-1}/\lambda\). Take \(\lambda=0.14\), \(s=1-2\lambda=0.72\). Summing over \(d\mid a\), the contribution above \(Y\) is at most
+
+\[
+T(p)=\frac{e^{\lambda-1}}{2\lambda}
+\left(\frac{2\log p}{Y\log Y}\right)^\lambda
+\prod_{j=1}^{1402}(1-r_j^{-s})^{-1},
+\tag{2}
+\]
+
+where \(r_j\) is the \(j\)-th odd prime. This product bounds \(\sum_{d\mid a}d^{-s}\) by extending each geometric series and replacing each prime divisor by the corresponding smallest possible odd prime.
+
+\section{\texorpdfstring{Primes between \(x\) and \(Y\)}{Primes between x and Y}}
+
+Set \(X=8\cdot10^9\), \(B=9\cdot10^{14}\). For \(X\le x\le Y\), consider \(b\) reduced residue classes modulo \(h\), \(3\le h\le10^4\), of combined density \(\delta=b/\varphi(h)\). By Bennett, Martin, O'Bryant and Rechnitzer {[}3, Thm. 1.2{]}, their sum of prime logarithms up to \(t\ge x\) equals \(\delta t+E(t)\) with \(|E(t)|\le bt/(840\log t)\). Therefore the sum of \(1/(q-1)\) in these classes over \(x<q\le Y\) is at most
+
+\[
+H(x,\delta,b)=\frac{x}{x-1}\left[
+\delta\log\frac{\log Y}{\log x}
++\frac{b}{840}\left(\frac1{\log x}+\frac{2}{\log^2x}\right)\right].
+\]
+
+To see this, apply partial summation with \(f(t)=1/(t\log t)\) to bound the sum of \(1/q\). After removing the factor \(b/840\), the error from the two endpoints and the integral is at most
+
+\[
+\frac{1}{\log^2 x}+\frac{1}{\log^2 Y}
++\int_{\log x}^{\log Y}(u^{-2}+u^{-3})\,du
+\le \frac1{\log x}+\frac2{\log^2 x}.
+\]
+
+Finally \(q/(q-1)\le x/(x-1)\). For \(p<131\) use \(h=4p\) and \(b=p-1\). Indeed eligibility implies \((p/q)=1\) by Euler's criterion, and by quadratic reciprocity exactly half the reduced classes modulo \(4p\) meet this condition. For \(p\ge131\), take all primes in the two reduced classes modulo 3.
+
+\section{\texorpdfstring{Small primes when \(p=3,5,7\)}{Small primes when p=3,5,7}}
+
+Among odd primes \(q\le B\), at most six for each such \(p\) satisfy \(p^{q-1}\equiv1\pmod{q^2}\) by {[}2, §4.1{]}. For an eligible \(q\mid M\) outside this exceptional set with \(q\nmid a\), we have \(v_q(p^d-1)=1\) since \(d\mid q-1\). The lifting-the-exponent identity then gives \(v_q(p^a-1)=1\), hence \(v_q(M)=1\).
+
+Each such prime contributes the even factor \(q+1\) to \(S=\sigma(M)\). There are at most
+
+\[
+v_2(S)=v_2(p+1)+v_2(a+1)-1\le16611
+\]
+
+of them, again by lifting the exponent and \(10^{5000}+1<2^{16610}\). Adding at most 1,402 primes dividing \(a\) and six exceptions gives fewer than 18,100 primes. If \(p=3\) and \(q\equiv2\pmod3\), the factor \(q+1\) would contradict \(S\equiv1\pmod3\). Thus at most 1,410 such primes can occur.
+
+For \(p=5,7\), sum \(1/(q-1)\) over the first 18,100 eligible primes. For \(p=3\), take the first 18,100 eligible primes congruent to 1 modulo 3 and the first 1,410 congruent to 2. These sums overestimate the contribution through \(B\) by monotonicity. All lists end below four million. Use \(H(B,1/2,p-1)\) for the next range.
+
+\head{The external computation}
+The input from [2, \S4.1] is the bound of six exceptions per base. The reported cutoff for each of $3,5,7$ is $150000\prod_{q\le29,\ q\ {\rm prime}}q=970453984500000>B$. The accompanying script checks this inequality and the estimates here. It takes the published count of exceptional primes as input.
+\section{\texorpdfstring{Small primes when \(p\ge11\)}{Small primes when p is at least 11}}
+
+Up to \(Z=10^6\), sum over every eligible prime for \(11\le p<131\) and all odd primes for \(p\ge131\). The contribution from \(Z<q\le X\) is at most
+
+\[
+G=1.387\frac{Z}{Z-1}\left(\frac1{\log Z}+\log\frac{\log X}{\log Z}\right)<0.796.
+\]
+
+Indeed, \(\vartheta(t)=\sum_{q\le t}\log q\le1.387t\) for \(t\ge Z\). Every prime in \((\lceil n/2\rceil,n]\) divides the central binomial coefficient, giving \(\vartheta(n)\le\vartheta(\lceil n/2\rceil)+n\log 2\). Iteration from \(n=\lfloor t\rfloor\) yields \(\vartheta(t)\le2t\log 2+\log(2t)\). Apply partial summation with the same \(f\) as above, dropping the negative lower endpoint. Above \(X\) use \(H(X,1/2,p-1)\) for \(p<131\), or \(H(X,1,2)\) otherwise.
+
+\section{Verification}
+
+The companion Python program checks every odd prime through 131. The following entries are rounded outwards. The middle column covers the interval from \(B\) or \(X\) through \(Y\).
+
+\begin{center}\small\begin{tabular}{rrrrrrr}\toprule
+Base & Initial & $G$ & Middle & Tail & Upper total & Lower $\log p$ \\\midrule
+3 & 0.610 & 0 & 0.411 & 0.043 & 1.064 & 1.098 \\
+5 & 0.604 & 0 & 0.411 & 0.045 & 1.060 & 1.609 \\
+7 & 1.050 & 0 & 0.411 & 0.046 & 1.507 & 1.945 \\
+11 & 0.888 & 0.796 & 0.618 & 0.048 & 2.350 & 2.397 \\
+13 & 0.992 & 0.796 & 0.618 & 0.048 & 2.454 & 2.564 \\
+131 & 2.661 & 0.796 & 1.234 & 0.052 & 4.743 & 4.875 \\\bottomrule\end{tabular}\end{center}
+
+For \(p\ge131\), the initial sum, \(G\), and middle bound are independent of \(p\), while \(T(p)\) is proportional to \((\log p)^{0.14}\). Thus the total divided by \(\log p\) decreases, and the check at 131 covers all larger primes. This contradicts (1).
+
+Run the checker with Python 3.10 or newer, using its standard library and assertions enabled. The prime sums use integer ceilings. For the real inequalities, the checker uses directed decimal arithmetic and rounds correctly rounded logarithms and exponentials outwards by one additional representable step. Assertions use the underlying bounds before formatting for display.
+
+\section*{References}
+{\small\begin{enumerate}\setlength{\itemsep}{1pt}
+\item M.~Garc\'{\i}a, J.~M.~Pedersen and H.~te Riele, Amicable pairs, a survey, \emph{Fields Inst. Commun.} 41 (2004), \S3.3, summarizing Kanold, \emph{Math. Nachr.} 9 (1953).
+\item F.~G.~Dorais and D.~Klyve, A Wieferich prime search up to $6.7\times10^{15}$, \emph{J. Integer Seq.} 14 (2011), Article 11.9.2, \S4.1.
+\item M.~A.~Bennett, G.~Martin, K.~O'Bryant and A.~Rechnitzer, Explicit bounds for primes in arithmetic progressions, \emph{Illinois J. Math.} 62 (2018), Theorem~1.2.
+\item Y.~Yu, two Zenodo preprints (2026): \href{https://doi.org/10.5281/zenodo.24702697}{doi:10.5281/zenodo.24702697} and \href{https://doi.org/10.5281/zenodo.24773150}{doi:10.5281/zenodo.24773150}.
+\end{enumerate}\par}
+
+{\footnotesize\sffamily\textcolor{slate}{Prepared with AI assistance in the research, writing and code. Independent review is pending.}}
+
+\end{document}
