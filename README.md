@@ -2,6 +2,8 @@
 
 Research note, 16 December 2026 · [PDF](amicable-prime-power-bound.pdf) · [LaTeX source](amicable-prime-power-bound.tex)
 
+DOI: [10.5281/zenodo.25310054](https://doi.org/10.5281/zenodo.25310054)
+
 **Draft. The argument has not been peer reviewed.**
 
 ## Credit
@@ -54,3 +56,7 @@ Python 3.10 or later.
 cd scripts && python3 amicable_check.py
 pip install mpmath numpy && python3 independent/amicable_check_indep.py
 ```
+
+## Cite
+
+Nicholas Perry, *A bound for an amicable prime power*, research note, Zenodo, 2026. doi:[10.5281/zenodo.25310054](https://doi.org/10.5281/zenodo.25310054)
